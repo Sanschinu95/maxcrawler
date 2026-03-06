@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxCrawler</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ──── Header ──── */
+        .header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e293b 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #a5b4fc, #818cf8, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* ──── Container ──── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        /* ──── Cards ──── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #a5b4fc;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title .icon { font-size: 18px; }
+
+        /* ──── Form ──── */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group textarea,
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group textarea:focus,
+        .form-group input:focus {
+            border-color: var(--accent);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 13px;
+        }
+        .form-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        /* ──── Buttons ──── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(99,102,241,0.3);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+        }
+        .btn-success:hover {
+            background: linear-gradient(135deg, #047857, #059669);
+        }
+
+        /* ──── Status Banner ──── */
+        .status-banner {
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .status-running {
+            background: rgba(99,102,241,0.15);
+            border: 1px solid rgba(99,102,241,0.3);
+            color: #a5b4fc;
+        }
+        .status-error {
+            background: rgba(244,63,94,0.15);
+            border: 1px solid rgba(244,63,94,0.3);
+            color: #fda4af;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #a5b4fc;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ──── Stats Grid ──── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .stat-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #a5b4fc;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ──── Actions Row ──── */
+        .actions-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* ──── Graph Embed ──── */
+        .graph-frame {
+            width: 100%;
+            height: 600px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+        }
+
+        /* ──── Footer ──── */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            margin-top: 32px;
+        }
+
+        /* ──── Responsive ──── */
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>MaxCrawler</h1>
+    <p>Research-Grade Async Web Crawler with AI Summarization &amp; Graph Visualization</p>
+</div>
+
+<div class="container">
+
+    <!-- Status banners -->
+    {% if crawl_running %}
+    <div class="status-banner status-running" id="status-banner">
+        <div class="spinner"></div>
+        <span>Crawl in progress... This page will update automatically.</span>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="status-banner status-error">
+        <span>&#9888;</span>
+        <span>Error: {{ error }}</span>
+    </div>
+    {% endif %}
+
+    <!-- Crawl Form -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">&#127760;</span>
+            New Crawl
+        </div>
+        <form method="POST" action="/crawl" id="crawl-form">
+            <div class="form-group">
+                <label for="seed_urls">Seed URLs</label>
+                <textarea name="seed_urls" id="seed_urls" placeholder="https://example.com&#10;https://another-site.org&#10;https://papers.example.com/research.pdf" {% if crawl_running %}disabled{% endif %}>{{ request.form.get('seed_urls', '') }}</textarea>
+                <div class="form-hint">One URL per line. Supports HTML pages and PDF documents.</div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="depth">Max Depth</label>
+                    <input type="number" name="depth" id="depth" value="2" min="1" max="10" {% if crawl_running %}disabled{% endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="max_pages">Max Pages</label>
+                    <input type="number" name="max_pages" id="max_pages" value="100" min="1" max="5000" {% if crawl_running %}disabled{% endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="workers">Workers</label>
+                    <input type="number" name="workers" id="workers" value="5" min="1" max="20" {% if crawl_running %}disabled{% endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="politeness_delay">Politeness (s)</label>
+                    <input type="number" name="politeness_delay" id="politeness_delay" value="1.0" min="0.1" max="10" step="0.1" {% if crawl_running %}disabled{% endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="score_threshold">Score Threshold</label>
+                    <input type="number" name="score_threshold" id="score_threshold" value="0.5" min="0.0" max="1.0" step="0.05" {% if crawl_running %}disabled{% endif %} />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" {% if crawl_running %}disabled{% endif %}>
+                &#9654; Start Crawl
+            </button>
+        </form>
+    </div>
+
+    <!-- Results / Stats -->
+    {% if stats %}
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">&#128202;</span>
+            Crawl Results
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.pages_crawled }}</div>
+                <div class="stat-label">Pages Crawled</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.urls_discovered }}</div>
+                <div class="stat-label">URLs Discovered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.elapsed_seconds }}s</div>
+                <div class="stat-label">Elapsed Time</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.pages_per_second }}</div>
+                <div class="stat-label">Pages/sec</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.graph_nodes }}</div>
+                <div class="stat-label">Graph Nodes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.graph_edges }}</div>
+                <div class="stat-label">Graph Edges</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.communities }}</div>
+                <div class="stat-label">Communities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ stats.vectors_stored }}</div>
+                <div class="stat-label">Vectors</div>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            {% if graph_exists %}
+            <a href="/graph" target="_blank" class="btn btn-success">&#128065; Open Graph</a>
+            {% endif %}
+            <a href="/stats" target="_blank" class="btn btn-secondary">&#128196; Raw Stats JSON</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Embedded Graph -->
+    {% if graph_exists %}
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">&#129516;</span>
+            Graph Visualization
+        </div>
+        <iframe src="/graph" class="graph-frame" title="Crawl Graph"></iframe>
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="footer">
+    MaxCrawler v1.0 — Research-Grade Async Web Crawler
+</div>
+
+<!-- Auto-refresh while crawling -->
+{% if crawl_running %}
+<script>
+(function() {
+    var pollInterval = setInterval(function() {
+        fetch('/status')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.running) {
+                    clearInterval(pollInterval);
+                    window.location.reload();
+                }
+            })
+            .catch(function() {});
+    }, 3000);
+})();
+</script>
+{% endif %}
+
+</body>
+</html>

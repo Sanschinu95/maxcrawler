@@ -1,0 +1,44 @@
+# MaxCrawler Dependencies
+# Python 3.11+
+
+# Async HTTP
+aiohttp>=3.9.0
+
+# HTML Parsing
+beautifulsoup4>=4.12.0
+
+# AI Summarization (Groq API)
+# (uses aiohttp directly — no openai SDK needed)
+
+# Extractive Summarization
+sumy>=0.11.0
+
+# NLP tokenizer for sumy
+nltk>=3.8.0
+
+# Embeddings
+sentence-transformers>=2.7.0
+
+# Vector similarity (cosine)
+scikit-learn>=1.4.0
+
+# Graph Analysis
+networkx>=3.2.0
+
+# Community Detection (Louvain)
+python-louvain>=0.16
+
+# Graph Visualization
+pyvis>=0.3.2
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# NumPy (pulled by sentence-transformers, pinned for clarity)
+numpy>=1.26.0
+
+# PDF Extraction
+PyMuPDF>=1.24.0
+
+# Web UI
+flask>=3.0.0

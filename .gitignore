@@ -1,0 +1,28 @@
+# Environment
+.env
+
+# Output
+output/
+*.db
+chroma_db/
+graph.html
+crawl_stats.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
